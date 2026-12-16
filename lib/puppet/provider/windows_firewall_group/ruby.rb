@@ -42,6 +42,7 @@ Puppet::Type.type(:windows_firewall_group).provide(:windows_firewall_group, pare
     Puppet.notice("(windows_firewall) group '#{@resource[:name]}' enabled: #{@resource[:enabled]}")
     cmd = "#{command(:cmd)} advfirewall firewall set rule group=\"#{@resource[:name]}\" new enable=\"#{netsh_enabled}\""
     output = execute(cmd).to_s
+    PuppetX::WindowsFirewall.invalidate_rules_cache
     Puppet.debug("...#{output}")
   end
 end

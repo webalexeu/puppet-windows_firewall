@@ -14,6 +14,11 @@ Puppet::Type.type(:windows_firewall_rule).provide(:windows_firewall_rule, parent
     end
   end
 
+  # Do not keep the rules cache across runs (long-lived agent processes)
+  def self.post_resource_eval
+    PuppetX::WindowsFirewall.invalidate_rules_cache
+  end
+
   def exists?
     @property_hash[:ensure] == :present
   end
