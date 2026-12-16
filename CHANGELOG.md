@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## Unreleased
+
+**Bugfixes**
+
+- ICMP rules with several `icmp_type` were updated on every run: Windows reports `local_port` as `rpcepmap` only, the default is now `['rpcepmap']`
+
 ## Release 1.7.0 (2025-01-02)
 
 [Full Changelog](https://github.com/webalexeu/puppet-windows_firewall/compare/v1.6.1...v1.7.0)

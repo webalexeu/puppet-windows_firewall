@@ -196,7 +196,11 @@ Puppet::Type.newtype(:windows_firewall_rule) do
 
     # Compare sorted arrays to avoid corrective
     def insync?(is)
-      is.sort == should.sort
+      return true if is.sort == should.sort
+
+      # Windows reports only 'rpcepmap' for ICMP rules with several types, even when
+      # created with ['rpc', 'rpcepmap'] (former default): keep such manifests in sync
+      [:icmpv4, :icmpv6].include?(@resource[:protocol]) && is == ['rpcepmap'] && should.sort == ['rpc', 'rpcepmap']
     end
 
     defaultto do
@@ -206,8 +210,8 @@ Puppet::Type.newtype(:windows_firewall_rule) do
         if @resource[:icmp_type].include? 'any'
           ['any']
         elsif @resource[:icmp_type].count > 1
-          # Local port is by default to rpc and rpcemap when multiple type are defined
-          ['rpc', 'rpcepmap']
+          # Windows reports local_port as rpcepmap when multiple types are defined
+          ['rpcepmap']
           # Local port is by default to rpc when icmp protocol is used
         else
           ['rpc']
