@@ -246,6 +246,14 @@ Valid values: `none`, `default`, `userkerberos`
 
 Gets the IPsec rules that are associated with the given phase 2 authentication set to be created
 
+##### `override_block_rules`
+
+Valid values: `true`, `false`
+
+Whether matching traffic is allowed to override block rules (`true` or `false`). Windows only accepts `true` for inbound `allow` rules requiring authentication or encryption with a `remote_machine` list
+
+Default value: `false`
+
 ##### `profile`
 
 Valid values: `domain`, `private`, `public`, `any`
