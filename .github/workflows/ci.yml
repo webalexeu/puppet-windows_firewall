@@ -9,6 +9,9 @@ on:
 jobs:
   Spec:
     uses: "puppetlabs/cat-github-actions/.github/workflows/module_ci.yml@main"
+    with:
+      # ubuntu-latest (26.04) has no prebuilt Ruby 2.7 for setup-ruby (Puppet 7 matrix entry)
+      runs_on: "ubuntu-24.04"
     secrets: "inherit"
 
   Acceptance:

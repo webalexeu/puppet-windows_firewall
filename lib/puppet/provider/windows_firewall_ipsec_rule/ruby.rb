@@ -14,6 +14,11 @@ Puppet::Type.type(:windows_firewall_ipsec_rule).provide(:windows_firewall_ipsec_
     end
   end
 
+  # Do not keep the rules cache across runs (long-lived agent processes)
+  def self.post_resource_eval
+    PuppetX::WindowsFirewallIPSec.invalidate_rules_cache
+  end
+
   def exists?
     @property_hash[:ensure] == :present
   end

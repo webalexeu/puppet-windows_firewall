@@ -19,6 +19,11 @@ Manage the windows firewall with Puppet (PowerShell as required).
 * Adjust global settings (`windows_firewall_global`)
 * Adjust per-profile settings (`windows_firewall_profile`)
 
+When [puppetlabs/pwshlib](https://forge.puppet.com/modules/puppetlabs/pwshlib) is installed
+(optional), all PowerShell calls of a run are executed in one persistent PowerShell process
+instead of spawning `powershell.exe` for each rule change, which makes creating or purging
+many rules much faster.
+
 ## Usage
 
 ### windows_firewall_rule
